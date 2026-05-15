@@ -1,0 +1,9 @@
+include: package:flutter_lints/flutter.yaml
+
+bloc:
+  rules:
+    - prefer_bloc_consumer_over_bloc_listener_and_builder
+    - avoid_redundant_argument_values
+    # - avoid_build_context_extensions
+    # - avoid_flutter_imports
+

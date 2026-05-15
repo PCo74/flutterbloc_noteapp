@@ -1,0 +1,12 @@
+id,name,icon,color
+1,Film,"{""name"":""videocam"",""codePoint"":""59048"",""fontFamily"":""MaterialIcons"",""pack"":""material""}",4283215696
+2,Livre,"{""name"":""menu_book"",""codePoint"":""58333"",""fontFamily"":""MaterialIcons"",""pack"":""material""}",4294940672
+3,Musique,"{""name"":""queue_music"",""codePoint"":""58620"",""fontFamily"":""MaterialIcons"",""pack"":""material""}",4294951175
+4,Scène,"{""name"":""theater_comedy"",""codePoint"":""58964"",""fontFamily"":""MaterialIcons"",""pack"":""material""}",4293467747
+9,Peinture,"{""name"":""color_lens"",""codePoint"":""57724"",""fontFamily"":""MaterialIcons"",""pack"":""material""}",4288423856
+99,"test ""entre guillemets"" et l'apostrophe et 'entre' «utf*8»","{""name"":""question_mark"",""codePoint"":""984405"",""fontFamily"":""MaterialIcons"",""pack"":""material""}",4278223759
+100,autre test,"{""name"": ""question_mark"",
+  ""codePoint"": ""984405"",
+  ""fontFamily"": ""MaterialIcons"",
+  ""pack"": ""material""
+}",4284513675

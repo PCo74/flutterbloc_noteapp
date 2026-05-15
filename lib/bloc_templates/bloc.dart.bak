@@ -1,0 +1,11 @@
+import 'package:bloc/bloc.dart';
+
+
+class NoteBloc extends Bloc<NoteEvent, NoteState> {
+  NoteBloc() : super(NoteInitial());;
+
+  @override
+  Stream<{{BlocName}}State> Stream<void> mapEventToState({{BlocName}}Event event) async* {
+  // Event handling logic...
+  }
+}
