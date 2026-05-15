@@ -55,17 +55,28 @@ class MemoListPage extends StatelessWidget {
     BuildContext context,
   ) {
     return Scaffold(
-      appBar: SearchAppBar(
-        searchParams: memoState.searchParams,
-        domains: domains,
-      ),
-      body: memosListView(memoState, domains, context),
-      floatingActionButton: FloatingActionButton(
-        heroTag: UniqueKey(),
-        onPressed: () => Navigator.push(context, MemoFormPage.route()),
-        child: const Icon(Icons.add),
-      ),
-    );
+      appBar: AppBar(
+      title: const Text("Mes Mémos"),
+      backgroundColor: Colors.blueAccent,
+      elevation: 0,
+    ),
+    body: Column(
+      children: [
+        SearchAppBar(
+          searchParams: memoState.searchParams,
+          domains: domains,
+        ),
+        Expanded(
+          child: memosListView(memoState, domains, context),
+        ),
+      ],
+    ),
+    floatingActionButton: FloatingActionButton(
+      heroTag: UniqueKey(),
+      onPressed: () => Navigator.push(context, MemoFormPage.route()),
+      child: const Icon(Icons.add),
+    ),
+  );
   }
 
   ListView memosListView(
