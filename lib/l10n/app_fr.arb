@@ -56,16 +56,16 @@
   "@icon": {
     "description": "The icon label"
   },
-  "enter_icon": "Veuillez entrer une icône",
-  "@enter_icon": {
+  "pick_icon": "Choisissez une icône",
+  "@pick_icon": {
     "description": "Validation message to enter an icon"
   },
   "color": "Couleur",
   "@color": {
     "description": "The color label"
   },
-  "enter_color": "Veuillez entrer une couleur",
-  "@enter_color": {
+  "pick_color": "Choisissez une couleur",
+  "@pick_color": {
     "description": "Validation message to enter a color"
   },
   "model_memo": "model memo",

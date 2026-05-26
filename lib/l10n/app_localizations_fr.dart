@@ -66,13 +66,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get icon => 'Icône';
 
   @override
-  String get enter_icon => 'Veuillez entrer une icône';
+  String get pick_icon => 'Choisissez une icône';
 
   @override
   String get color => 'Couleur';
 
   @override
-  String get enter_color => 'Veuillez entrer une couleur';
+  String get pick_color => 'Choisissez une couleur';
 
   @override
   String get model_memo => 'model memo';

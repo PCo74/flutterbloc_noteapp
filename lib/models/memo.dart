@@ -7,7 +7,7 @@ class Memo extends BaseModel {
   final String content;
   final String link;
   final int rating;
-  final int domainId;
+  final int? domainId;
 
   const Memo({
     super.id,
@@ -28,7 +28,7 @@ class Memo extends BaseModel {
     content: json["content"] ?? '',
     link: json["link"] ?? '',
     rating: json["rating"] as int,
-    domainId: json["domain_id"] as int,
+    domainId: json["domain_id"] as int?,
   );
 
   @override

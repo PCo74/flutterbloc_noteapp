@@ -194,11 +194,11 @@ abstract class AppLocalizations {
   /// **'Icon'**
   String get icon;
 
-  /// Validation message to enter an icon
+  /// No description provided for @pick_icon.
   ///
   /// In en, this message translates to:
-  /// **'Please enter an icon'**
-  String get enter_icon;
+  /// **'Pick Icon'**
+  String get pick_icon;
 
   /// The color label
   ///
@@ -206,11 +206,11 @@ abstract class AppLocalizations {
   /// **'Color'**
   String get color;
 
-  /// Validation message to enter a color
+  /// No description provided for @pick_color.
   ///
   /// In en, this message translates to:
-  /// **'Please enter a color'**
-  String get enter_color;
+  /// **'Pick Color'**
+  String get pick_color;
 
   /// No description provided for @model_memo.
   ///

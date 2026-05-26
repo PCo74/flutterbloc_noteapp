@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutterbloc_noteapp/blocs/memo_bloc.dart';
 import 'package:flutterbloc_noteapp/views/domains/domain_form_page.dart';
 import 'package:flutterbloc_noteapp/views/domains/domain_tile.dart';
 import 'package:flutterbloc_noteapp/blocs/domain_bloc.dart';
+import 'package:flutterbloc_noteapp/widgets/app_bar_zoom.dart';
 import 'package:flutterbloc_noteapp/widgets/confirm_action.dart';
 
 class DomainListPage extends StatelessWidget {
-  const DomainListPage({super.key});
+  final void Function(bool) changeSizeFont;
+  
+  const DomainListPage({super.key, required this.changeSizeFont});
 
-  static Route route() => MaterialPageRoute(builder: (_) => DomainListPage());
+  //static Route route() => MaterialPageRoute(builder: (_) => DomainListPage());
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Domaines'),backgroundColor: Colors.blue,),
+      appBar: AppBarZoom(changeSizeFont: changeSizeFont, title: 'Mes Mémos'),
       body: BlocBuilder<DomainBloc, DomainState>(
         builder: (context, state) {
           if (state is DomainLoading) {
@@ -58,10 +62,13 @@ class DomainListPage extends StatelessWidget {
           onDismissed: (_) {
             BlocProvider.of<DomainBloc>(
               context,
-            ).add(DomainDeleteRequested(state.domains[index].id!));
+            ).add(DomainDeleteRequested(state.domains[index].id!));        
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text('Domaine "${domain.name}" supprimé')),
             );
+            BlocProvider.of<MemoBloc>(
+              context,
+            ).add(MemoListRequested());
           },
           background: Container(
             color: Colors.red,

@@ -18,12 +18,10 @@ class MemoTile extends StatelessWidget {
       isThreeLine: true,
       iconColor: Color(domain.color),
       leading: Icon(IconPickerIconMapper.fromJson(domain.icon).data),
-      //title: Text(memo.title, style: Constants.titleStyle),
-      title: Text(memo.title, style: Theme.of(context).textTheme.labelLarge),
+      title: Text(memo.title, style: Theme.of(context).textTheme.titleLarge),
       //subtitle: Text(memo.content),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-
         children: [
           Align(alignment: Alignment.topRight, child: Text(copyright)),
           Divider(),
@@ -51,8 +49,12 @@ class MemoTile extends StatelessWidget {
                 )
               : null,
 
-        Align(alignment:Alignment.centerRight, child: Wrap(alignment: WrapAlignment.end ,children: _starsForRatings(memo.rating))),],
-        
+        Align(alignment:Alignment.bottomRight, 
+        child: Wrap(children: _starsForRatings(memo.rating)))
+        ],
+        //child: Wrap(alignment: WrapAlignment.center ,children: _starsForRatings(memo.rating))),],
+        //Wrap(children: _starsForRatings(memo.rating)),
+        //],
       ),
       onTap: () {
         Navigator.push(context, MemoFormPage.route(memo: memo));

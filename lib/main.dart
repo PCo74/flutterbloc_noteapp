@@ -10,8 +10,6 @@ import 'package:flutterbloc_noteapp/home_page.dart';
 import 'package:flutterbloc_noteapp/l10n/app_localizations.dart';
 import 'package:sqflite/sqflite.dart';
 
-//import 'package:flutter_localizations/flutter_localizations.dart';
-// https://stackoverflow.com/questions/56675248/applocalizations-without-calling-ofcontext-every-time
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Database? dbInstance = await DatabaseProvider.instance;
@@ -31,19 +29,15 @@ class _MyAppState extends State<MyApp> {
 
   ThemeData myTheme(double fontSizeFactor) {
     final base = ThemeData.light();
-
     return base.copyWith(
-      textTheme: base.textTheme.copyWith(
-        labelLarge: base.textTheme.labelLarge?.copyWith(
-          fontSize: 18 * fontSizeFactor,
-        ),
-      ),
+      textTheme: base.textTheme.apply(fontSizeFactor: factor, fontSizeDelta: 0),
     );
   }
 
   void changeSizeFont(bool more) {
     setState(() {
-      factor += (more ? 1 : -1) * 0.5;
+      factor += (more ? 1 : -1) * 0.2;
+      factor = factor.clamp(0.8, 2.0);
     });
   }
 
@@ -83,12 +77,17 @@ class _MyAppState extends State<MyApp> {
         ],
 
         child: MaterialApp(
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(factor)),
+            child: child!,
+          ),
           debugShowCheckedModeBanner: false,
           title: 'Memo Culture',
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          theme: myTheme(factor),
-          //locale: const Locale('fr'),
+          //locale: const Locale('en'),
           home: HomePage(changeSizeFont: (more) => changeSizeFont(more)),
         ),
       ),

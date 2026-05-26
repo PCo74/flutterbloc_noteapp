@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutterbloc_noteapp/blocs/domain_bloc.dart';
 import 'package:flutterbloc_noteapp/blocs/memo_bloc.dart';
-import 'package:flutterbloc_noteapp/l10n/app_localizations.dart';
+import 'package:flutterbloc_noteapp/build_context_ext.dart';
 import 'package:flutterbloc_noteapp/models/domain.dart';
 import 'package:flutterbloc_noteapp/models/memo.dart';
 import 'package:flutterbloc_noteapp/widgets/title_form.dart';
@@ -54,6 +54,7 @@ class _MemoFormPageState extends State<MemoFormPage> {
     } else {
       _releaseController.text = DateTime.now().year.toString();
       _ratingController.text = '0';
+      _domainIdController.text = '';
     }
   }
 
@@ -79,11 +80,11 @@ class _MemoFormPageState extends State<MemoFormPage> {
   }
 
   Scaffold formPage(BuildContext context, List<Domain> domains) {
-    final l10n = AppLocalizations.of(context)!;
+    //final l10n = AppLocalizations.of(context)!;
     final isNew = widget.memo == null;
     return Scaffold(
       appBar: AppBar(
-        title: TitleForm(text: l10n.nb_memo(1), isNew: isNew),
+        title: TitleForm(text: context.l10n.nb_memo(1), isNew: isNew),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -95,7 +96,7 @@ class _MemoFormPageState extends State<MemoFormPage> {
               TextFormField(
                 controller: _titleController,
                 decoration: InputDecoration(
-                  labelText: '${l10n.title} *',
+                  labelText: '${context.l10n.title} *',
                   suffixIcon: IconButton(
                     onPressed: _titleController.clear,
                     icon: Icon(Icons.clear),
@@ -103,7 +104,7 @@ class _MemoFormPageState extends State<MemoFormPage> {
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return l10n.required_value;
+                    return context.l10n.required_value;
                   }
                   return null;
                 },
@@ -111,26 +112,26 @@ class _MemoFormPageState extends State<MemoFormPage> {
               TextFormField(
                 controller: _authorController,
                 decoration: InputDecoration(
-                  labelText: '${l10n.author} *',
+                  labelText: context.l10n.author,
                   suffixIcon: IconButton(
                     onPressed: _authorController.clear,
                     icon: Icon(Icons.clear),
                   ),
                 ),
-                validator: (value) {
+                /*validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return l10n.required_value;
+                    return context.l10n.required_value;
                   }
                   return null;
-                },
+                },*/
               ),
               TextFormField(
                 controller: _releaseController,
-                decoration: InputDecoration(labelText: '${l10n.release} *'),
+                decoration: InputDecoration(labelText: '${context.l10n.release} *'),
                 keyboardType: TextInputType.number,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return l10n.required_value;
+                    return context.l10n.required_value;
                   }
                   if (int.tryParse(value) == null || value.length != 4) {
                     return 'Please enter a valid 4-digit year';
@@ -141,51 +142,36 @@ class _MemoFormPageState extends State<MemoFormPage> {
               TextFormField(
                 controller: _contentController,
                 decoration: InputDecoration(
-                  labelText: '${l10n.content} *',
+                  labelText: context.l10n.content,
                   suffixIcon: IconButton(
                     onPressed: _contentController.clear,
                     icon: Icon(Icons.clear),
                   ),
                 ),
                 maxLines: 5,
-                validator: (value) {
+                /*validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return l10n.required_value;
+                    return context.l10n.required_value;
                   }
                   return null;
-                },
+                },*/
               ),
               TextFormField(
                 controller: _linkController,
                 decoration: InputDecoration(
-                  labelText: l10n.link,
+                  labelText: context.l10n.link,
                   suffixIcon: IconButton(
                     onPressed: _linkController.clear,
                     icon: Icon(Icons.clear),
                   ),
                 ),
               ),
-              /*TextFormField(
-                controller: _ratingController,
-                decoration: InputDecoration(labelText: l10n.rating),
-                keyboardType: TextInputType.number,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return l10n.required_value;
-                  }
-                  final rating = int.tryParse(value);
-                  if (rating == null || rating < 0 || rating > 3) {
-                    return 'Please enter a valid rating between 0 and 3';
-                  }
-                  return null;
-                },
-              ),*/
               Align(
                 alignment: Alignment.centerLeft,
-                child: Text(l10n.rating, textAlign: TextAlign.start),
+                child: Text(context.l10n.rating, textAlign: TextAlign.start),
               ),
               StarRating(ratingController: _ratingController),
-              DropdownButtonFormField<int>(
+              DropdownButtonFormField<int?>(
                 items: [
                   ...domains.map((domain) {
                     return DropdownMenuItem<int>(
@@ -193,28 +179,19 @@ class _MemoFormPageState extends State<MemoFormPage> {
                       child: Text(domain.name),
                     );
                   }),
-                  DropdownMenuItem(value: -1, child: Text('?')),
+                  DropdownMenuItem(value: null, child: Text('?')),
                 ],
-
                 initialValue: int.tryParse(_domainIdController.text),
-                /* domains.firstWhere(
-                  (d) => d.id.toString() == _domainIdController.text,
-                  orElse: () => -1,
-                ),*/
-                /*onChanged: (Domain? selectedDomain) {
-                  _domainIdController.text =
-                      selectedDomain?.id.toString() ?? '0';
-                },*/
                 onChanged: (value) {
-                  _domainIdController.text = value.toString();
+                  _domainIdController.text = value?.toString() ?? '';
                 },
-                decoration: InputDecoration(labelText: l10n.nb_domain(1)),
+                decoration: InputDecoration(labelText: context.l10n.nb_domain(1)),
               ),
 
               const SizedBox(height: 40),
 
               FloatingActionButton(
-                tooltip: l10n.save,
+                tooltip: context.l10n.save,
 
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
@@ -225,7 +202,7 @@ class _MemoFormPageState extends State<MemoFormPage> {
                       author: _authorController.text,
                       domainId: _domainIdController.text.isNotEmpty
                           ? int.parse(_domainIdController.text)
-                          : 0,
+                          : null,
                       link: _linkController.text,
                       rating: int.parse(_ratingController.text),
                       release: int.parse(_releaseController.text),

@@ -1,18 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutterbloc_noteapp/constants.dart';
+//import 'package:flutterbloc_noteapp/constants.dart';
 import 'package:flutterbloc_noteapp/views/memos/memo_form_page.dart';
 import 'package:flutterbloc_noteapp/views/memos/memo_tile.dart';
 import 'package:flutterbloc_noteapp/blocs/domain_bloc.dart';
 import 'package:flutterbloc_noteapp/blocs/memo_bloc.dart';
 import 'package:flutterbloc_noteapp/models/domain.dart';
+import 'package:flutterbloc_noteapp/widgets/app_bar_zoom.dart';
 import 'package:flutterbloc_noteapp/widgets/confirm_action.dart';
 import 'package:flutterbloc_noteapp/widgets/search_app_bar.dart';
 
 class MemoListPage extends StatelessWidget {
-  const MemoListPage({super.key});
+  const MemoListPage({required this.changeSizeFont, super.key});
 
-  static Route route() => MaterialPageRoute(builder: (_) => MemoListPage());
+  final void Function(bool) changeSizeFont;
+
+  //static Route route() => MaterialPageRoute(builder: (_) => MemoListPage());
 
   @override
   Widget build(BuildContext context) {
@@ -55,28 +58,20 @@ class MemoListPage extends StatelessWidget {
     BuildContext context,
   ) {
     return Scaffold(
-      appBar: AppBar(
-      title: const Text("Mes Mémos"),
-      backgroundColor: Colors.blueAccent,
-      elevation: 0,
-    ),
-    body: Column(
-      children: [
-        SearchAppBar(
-          searchParams: memoState.searchParams,
-          domains: domains,
-        ),
-        Expanded(
-          child: memosListView(memoState, domains, context),
-        ),
-      ],
-    ),
-    floatingActionButton: FloatingActionButton(
-      heroTag: UniqueKey(),
-      onPressed: () => Navigator.push(context, MemoFormPage.route()),
-      child: const Icon(Icons.add),
-    ),
-  );
+      //floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      appBar: AppBarZoom(changeSizeFont: changeSizeFont, title: 'Mes Mémos'),
+      body: Column(
+        children: [
+          SearchAppBar(searchParams: memoState.searchParams, domains: domains),
+          Expanded(child: memosListView(memoState, domains, context)),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        heroTag: UniqueKey(),
+        onPressed: () => Navigator.push(context, MemoFormPage.route()),
+        child: const Icon(Icons.add),
+      ),
+    );
   }
 
   ListView memosListView(
@@ -92,9 +87,9 @@ class MemoListPage extends StatelessWidget {
           (domain) => domain.id == memo.domainId,
           orElse: () => Domain(
             id: 0,
-            name: 'Unknown',
-            icon: Constants.defaultIcon,
-            color: Constants.defaultColor,
+            name: 'Unknown?',
+            /*icon: Constants.defaultIcon,
+            color: Constants.defaultColor,*/
           ),
         );
         return Dismissible(

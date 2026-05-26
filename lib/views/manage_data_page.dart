@@ -24,14 +24,15 @@ class ManageDataPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final buttonTextStyle = Theme.of(context).textTheme.labelLarge?.copyWith(
+      fontWeight: FontWeight.bold,
+    );
     ButtonStyle buttonStyle = ButtonStyle(
       padding: WidgetStateProperty.all(EdgeInsets.all(16.0)),
       fixedSize: WidgetStateProperty.all(Size(200, 50)),
       backgroundColor: WidgetStateProperty.all(Colors.lightBlue),
       foregroundColor: WidgetStateProperty.all(Colors.white),
-      textStyle: WidgetStateProperty.all(
-        TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-      ),
+      textStyle: WidgetStateProperty.all(buttonTextStyle),
       shape: WidgetStateProperty.all(
         RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
       ),

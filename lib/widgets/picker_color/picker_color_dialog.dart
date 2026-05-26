@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_material_color_picker/flutter_material_color_picker.dart';
+import 'package:flutterbloc_noteapp/build_context_ext.dart';
 
 Future<int?> pickColor(BuildContext context, int currentColor) async {
-    const String title = "Full Material Color picker";
+    //final String title = context.l10n.pick_color;
     int? selectedColor = currentColor;
     //int? _tempMainColor;
     final Widget content = MaterialColorPicker(
@@ -15,18 +16,18 @@ Future<int?> pickColor(BuildContext context, int currentColor) async {
       builder: (_) {
         return AlertDialog(
           contentPadding: const EdgeInsets.all(18.0),
-          title: const Text(title),
+          title: Text(context.l10n.pick_color),
           content: content,
           actions: [
             TextButton(
               onPressed: Navigator.of(context).pop,
-              child: const Text('CANCEL'),
+              child: Text(context.l10n.cancel),
             ),
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop(selectedColor);
               },
-              child: const Text('SUBMIT'),
+              child: Text(context.l10n.ok),
             ),
           ],
         );

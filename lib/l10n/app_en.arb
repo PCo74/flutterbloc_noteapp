@@ -58,18 +58,12 @@
     "@icon": {
         "description": "The icon label"
     },
-    "enter_icon": "Please enter an icon",
-    "@enter_icon": {
-        "description": "Validation message to enter an icon"
-    },
+    "pick_icon": "Pick Icon",
     "color": "Color",
     "@color": {
         "description": "The color label"
     },
-    "enter_color": "Please enter a color",
-    "@enter_color": {
-        "description": "Validation message to enter a color"
-    },
+    "pick_color": "Pick Color",
     "model_memo": "model memo",
     "@model_memo": {},
     "nb_memo": "{count, plural, one{Memo} other{Memos}}",
