@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutterbloc_noteapp/build_context_ext.dart';
 //import 'package:flutterbloc_noteapp/constants.dart';
 import 'package:flutterbloc_noteapp/views/memos/memo_form_page.dart';
 import 'package:flutterbloc_noteapp/views/memos/memo_tile.dart';
@@ -59,7 +60,7 @@ class MemoListPage extends StatelessWidget {
   ) {
     return Scaffold(
       //floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      appBar: AppBarZoom(changeSizeFont: changeSizeFont, title: 'Mes Mémos'),
+      appBar: AppBarZoom(changeSizeFont: changeSizeFont, title: context.l10n.nb_memos(9)),
       body: Column(
         children: [
           SearchAppBar(searchParams: memoState.searchParams, domains: domains),

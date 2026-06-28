@@ -28,6 +28,7 @@ class Domain extends BaseModel {
     'color': color,
   };
 
+  @override
   Domain copyWith({int? id, String? name, String? icon, int? color}) {
     return Domain(
       id: id ?? this.id,
@@ -40,9 +41,17 @@ class Domain extends BaseModel {
   @override
   List<Object?> get props => [id, name, icon, color];
 
+  static String get fieldUnique => "name";
+
   String insertValueSql() {
     String esc(dynamic value) => value.toString().replaceAll("'", "\\'");
     return "($id, '${esc(name)}', '${esc(icon)}', '${esc(color)}')";
+  }
+  
+  @override
+  String csvValue() {
+    String esc(dynamic value) => value.toString().replaceAll("\"", "\"\"");
+    return '$id,"${esc(name)}","${esc(icon)}",${esc(color)}';
   }
 
   static String get csvHeaders => 'id,name,icon,color';

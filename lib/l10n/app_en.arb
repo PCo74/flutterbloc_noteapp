@@ -1,115 +1,72 @@
 {
     "@@locale": "en",
+    "rem_GENERAL": "📌",
+    "app_title": "Memo App",
     "save": "Save",
-    "@save": {
-        "description": "The save button label"
-    },
     "search": "Search...",
-    "@search": {
-        "description": "The search button label"
-    },
+    "error": "Error!",
     "warning": "Warning",
     "confirm_delete": "Are you sure you want to delete this item?",
-    "ok": "OK",
+    "ok": "Ok",
     "cancel": "Cancel",
-
     "required_value": "This field is required",
-    "@required_value": {
-        "description": "Validation message for required fields"
-    },
-
-    "enter_title": "Please enter a title",
-    "@enter_title": {
-        "description": "Validation message to enter a title"
-    },
-    "enter_author": "Please enter an author",
-    "@enter_author": {
-        "description": "Validation message to enter an author"
-    },
-    "model_domain": "==========",
-    "@model_domain": {},
-    "nb_domain": "{count, plural, one{Domain} other{Domains}}",
-    "@nb_domain": {
-        "description": "The domain label",
-        "placeholders": {
-            "count": {
-                "type": "int",
-                "example": "1"
-            }
-        }
-    },
+    "rem_SEARCH_BAR": "📌",
+    "clear_search": "Clear search",
+    "filter_by_field": "Filter by field",
+    "filter_by_domain": "Filter by domain",
+    "all": "All",
+    "rem_MODEL_DOMAIN": "📌",
     "new_domain": "New Domain",
-    "@new_domain": {
-        "description": "Label for creating a new domain"
-    },
     "edit_domain": "Edit Domain",
-    "@edit_domain": {
-        "description": "Label for editing a domain"
-    },
     "name": "Name",
-    "@name": {
-        "description": "The name label"
-    },
-    "enter_name": "Please enter a name",
-    "@enter_name": {
-        "description": "Validation message to enter a name"
-    },
     "icon": "Icon",
-    "@icon": {
-        "description": "The icon label"
-    },
-    "pick_icon": "Pick Icon",
+    "pick_icon": "Pick icon",
     "color": "Color",
-    "@color": {
-        "description": "The color label"
-    },
-    "pick_color": "Pick Color",
-    "model_memo": "model memo",
-    "@model_memo": {},
-    "nb_memo": "{count, plural, one{Memo} other{Memos}}",
-    "@nb_memo": {
-        "description": "The memo label",
+    "pick_color": "Pick color",
+    "nb_domains": "{count, plural, one{Domain} other{Domains}}",
+    "@nb_domains": {
         "placeholders": {
             "count": {
-                "type": "int",
-                "example": "1"
+                "type": "int"
             }
         }
     },
+    "rem_MODEL_MEMO": "📌",
     "new_memo": "New Memo",
-    "@new_memo": {
-        "description": "Label for creating a new memo"
-    },
     "edit_memo": "Edit Memo",
-    "@edit_memo": {
-        "description": "Label for editing a memo"
-    },
     "title": "Title",
-    "@title": {
-        "description": "The title label"
-    },
     "author": "Author",
-    "@author": {
-        "description": "The author label"
-    },
     "release": "Release",
-    "@release": {
-        "description": "The release label"
-    },
     "content": "Content",
-    "@content": {
-        "description": "The content label"
-    },
     "link": "Link",
-    "@link": {
-        "description": "The link label"
-    },
     "rating": "Rating",
-    "@rating": {
-        "description": "The rating label"
+    "nb_memos": "{count, plural, one{Memo} other{Memos}}",
+    "@nb_memos": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
     },
+    "rem_SETTINGS_PAGE": "📌",
     "settings": "Settings",
-    "@settings": {
-        "description": "The settings label"
-    }
+    "nb_data_inserted": "{count, plural, zero{No data inserted} one{1 data inserted} other{{count} data inserted}}",
+    "@nb_data_inserted": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "rem_DATA_MANAGER": "📌",
+    "import_domains": "Import domains",
+    "import_memos": "Import memos",
+    "export_domains": "Export domains",
+    "export_memos": "Export memos",
+    "export_all_data": "Export all data",
+    "import_all_data": "Import all data",
+    "import_success": "Data imported successfully",
+    "export_success": "Data exported successfully",
+    "import_error": "Error importing data",
+    "export_error": "Error exporting data"
 }

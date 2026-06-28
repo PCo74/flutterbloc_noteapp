@@ -1,0 +1,72 @@
+{
+    "@@locale": "es",
+    "rem_GENERAL": "📌",
+    "app_title": "Memo App",
+    "save": "Guardar",
+    "search": "Buscar...",
+    "error": "¡Error!",
+    "warning": "Aviso",
+    "confirm_delete": "¿Estás seguro de que quieres eliminar este elemento?",
+    "ok": "Ok",
+    "cancel": "Cancelar",
+    "required_value": "Este campo es obligatorio",
+    "rem_SEARCH_BAR": "📌",
+    "clear_search": "Limpiar búsqueda",
+    "filter_by_field": "Filtrar por campo",
+    "filter_by_domain": "Filtrar por dominio",
+    "all": "Todos",
+    "rem_MODEL_DOMAIN": "📌",
+    "new_domain": "Nuevo Dominio",
+    "edit_domain": "Editar Dominio",
+    "name": "Nombre",
+    "icon": "Ícono",
+    "pick_icon": "Seleccionar ícono",
+    "color": "Color",
+    "pick_color": "Seleccionar color",
+    "nb_domains": "{count, plural, one{Domain} other{Domains}}",
+    "@nb_domains": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "rem_MODEL_MEMO": "📌",
+    "new_memo": "New Memo",
+    "edit_memo": "Edit Memo",
+    "title": "Title",
+    "author": "Author",
+    "release": "Release",
+    "content": "Content",
+    "link": "Link",
+    "rating": "Rating",
+    "nb_memos": "{count, plural, one{Memo} other{Memos}}",
+    "@nb_memos": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "rem_SETTINGS_PAGE": "📌",
+    "settings": "Settings",
+    "nb_data_inserted": "{count, plural, zero{No data inserted} one{1 data inserted} other{{count} data inserted}}",
+    "@nb_data_inserted": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "rem_DATA_MANAGER": "📌",
+    "import_domains": "Import domains",
+    "import_memos": "Import memos",
+    "export_domains": "Export domains",
+    "export_memos": "Export memos",
+    "export_all_data": "Export all data",
+    "import_all_data": "Import all data",
+    "import_success": "Data imported successfully",
+    "export_success": "Data exported successfully",
+    "import_error": "Error importing data",
+    "export_error": "Error exporting data"
+}

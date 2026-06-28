@@ -14,6 +14,22 @@ class DataCsv<T extends BaseModel> {
     required this.csvHeaders,
   });
 
+  Future<String> exportListToCsv(List<T> list) async {
+    Directory downloadDirectory = await getDownloadDirectory();
+    String filePath = '${downloadDirectory.path}/export_$filename';
+    String csvContent =
+        '$csvHeaders\n${list.map((e) => e.csvValue()).join('\n')}';
+    try {
+      File file = File(filePath);
+      await file.writeAsString(csvContent);
+    } on PathNotFoundException {
+      rethrow;
+    } on Exception catch (e) {
+      throw Exception('Failed to export CSV: ${e.toString()}');
+    }
+    return filePath;
+  }
+
   Future<List<T>> loadCsvToList() async {
     Directory downloadDirectory = await getDownloadDirectory();
     String filePath = '${downloadDirectory.path}/$filename';
@@ -30,37 +46,6 @@ class DataCsv<T extends BaseModel> {
         }
         if (headers.length != row.length) {
           throw Exception(
-            'Invalid CSV data. Row length does not match header length');
-        }
-        final map = <String, dynamic>{
-          for (int i = 0; i < headers.length; i++) headers[i]: row[i],
-        };
-        items.add(fromMap(map));
-      }
-    } on PathNotFoundException {
-      rethrow;
-    } on TypeError catch (e) {
-      throw Exception('Data type error: ${e.toString()}');
-    }
-    return items;
-  }
-
-  Future<List<T>> loadCsvToListV1() async {
-    Directory downloadDirectory = await getDownloadDirectory();
-    String filePath = '${downloadDirectory.path}/$filename';
-    List<T> items = [];
-    List<String>? headers;
-    try {
-      await for (final row in CsvFile.stream(filePath)) {
-        if (headers == null) {
-          headers = row.map((e) => e.toString()).toList();
-          if (headers.join(',') != csvHeaders) {
-            throw ArgumentError('Invalid CSV headers. Expected: $csvHeaders');
-          }
-          continue;
-        }
-        if (headers.length != row.length) {
-          throw ArgumentError(
             'Invalid CSV data. Row length does not match header length',
           );
         }
@@ -72,10 +57,8 @@ class DataCsv<T extends BaseModel> {
     } on PathNotFoundException {
       rethrow;
     } on TypeError catch (e) {
-      throw ArgumentError('Data type error: ${e.toString()}');
-    } on ArgumentError {
-      rethrow;
-    } 
+      throw Exception('Data type error: ${e.toString()}');
+    }
     return items;
   }
 }

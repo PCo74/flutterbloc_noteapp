@@ -9,10 +9,19 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get save => 'Sauvegarder';
+  String get rem_GENERAL => '❌';
+
+  @override
+  String get app_title => 'Memo App';
+
+  @override
+  String get save => 'Enregistrer';
 
   @override
   String get search => 'Rechercher...';
+
+  @override
+  String get error => 'Erreur !';
 
   @override
   String get warning => 'Avertissement';
@@ -22,7 +31,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Êtes-vous sûr de vouloir supprimer cet élément ?';
 
   @override
-  String get ok => 'OK';
+  String get ok => 'Ok';
 
   @override
   String get cancel => 'Annuler';
@@ -31,16 +40,46 @@ class AppLocalizationsFr extends AppLocalizations {
   String get required_value => 'Ce champ est requis';
 
   @override
-  String get enter_title => 'Veuillez entrer un titre';
+  String get rem_SEARCH_BAR => '❌';
 
   @override
-  String get enter_author => 'Veuillez entrer un auteur';
+  String get clear_search => 'Effacer la recherche';
 
   @override
-  String get model_domain => '==========';
+  String get filter_by_field => 'Filtrer par champ';
 
   @override
-  String nb_domain(int count) {
+  String get filter_by_domain => 'Filtrer par domaine';
+
+  @override
+  String get all => 'Tous';
+
+  @override
+  String get rem_MODEL_DOMAIN => '❌';
+
+  @override
+  String get new_domain => 'Nouveau Domaine';
+
+  @override
+  String get edit_domain => 'Modifier Domaine';
+
+  @override
+  String get name => 'Nom';
+
+  @override
+  String get icon => 'Icone';
+
+  @override
+  String get pick_icon => 'Choisir l\'icone';
+
+  @override
+  String get color => 'Couleur';
+
+  @override
+  String get pick_color => 'Choisir la couleur';
+
+  @override
+  String nb_domains(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -51,34 +90,34 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get new_domain => 'Créer un domaine';
+  String get rem_MODEL_MEMO => '❌';
 
   @override
-  String get edit_domain => 'Modifier un domaine';
+  String get new_memo => 'Nouveau Memo';
 
   @override
-  String get name => 'Nom';
+  String get edit_memo => 'Modifier Memo';
 
   @override
-  String get enter_name => 'Veuillez entrer un nom';
+  String get title => 'Titre';
 
   @override
-  String get icon => 'Icône';
+  String get author => 'Auteur';
 
   @override
-  String get pick_icon => 'Choisissez une icône';
+  String get release => 'Sortie';
 
   @override
-  String get color => 'Couleur';
+  String get content => 'Contenu';
 
   @override
-  String get pick_color => 'Choisissez une couleur';
+  String get link => 'Lien';
 
   @override
-  String get model_memo => 'model memo';
+  String get rating => 'Évaluation';
 
   @override
-  String nb_memo(int count) {
+  String nb_memos(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -89,29 +128,53 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get new_memo => 'Nouveau Mémo';
-
-  @override
-  String get edit_memo => 'Édition Mémo';
-
-  @override
-  String get title => 'Titre';
-
-  @override
-  String get author => 'Auteur';
-
-  @override
-  String get release => 'Version';
-
-  @override
-  String get content => 'Contenu';
-
-  @override
-  String get link => 'Lien';
-
-  @override
-  String get rating => 'Note';
+  String get rem_SETTINGS_PAGE => '❌';
 
   @override
   String get settings => 'Paramètres';
+
+  @override
+  String nb_data_inserted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count données insérées',
+      one: '1 donnée insérée',
+      zero: 'Aucune donnée insérée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rem_DATA_MANAGER => '❌';
+
+  @override
+  String get import_domains => 'Importer des domaines';
+
+  @override
+  String get import_memos => 'Importer des memos';
+
+  @override
+  String get export_domains => 'Exporter des domaines';
+
+  @override
+  String get export_memos => 'Exporter des memos';
+
+  @override
+  String get export_all_data => 'Exporter toutes les données';
+
+  @override
+  String get import_all_data => 'Importer toutes les données';
+
+  @override
+  String get import_success => 'Données importées avec succès';
+
+  @override
+  String get export_success => 'Données exportées avec succès';
+
+  @override
+  String get import_error => 'Erreur lors de l\'importation des données';
+
+  @override
+  String get export_error => 'Erreur lors de l\'exportation des données';
 }

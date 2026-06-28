@@ -17,23 +17,25 @@ class AppBarZoom extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       title: Text(title),
-      backgroundColor: Colors.blueAccent,
+      backgroundColor: ThemeData.light().primaryColorLight,
       elevation: 0,
       actions: [
         IconButton(
-          icon: const Icon(Icons.zoom_in),
-          tooltip: 'Zoom in',
-          onPressed: () {
-            changeSizeFont(true);
-          },
-        ),
-        IconButton(
           icon: const Icon(Icons.zoom_out),
+          iconSize: 30.0,
           tooltip: 'Zoom out',
           onPressed: () {
             changeSizeFont(false);
           },
         ),
+        IconButton(
+          icon: const Icon(Icons.zoom_in),
+          iconSize: 30.0,
+          tooltip: 'Zoom in',
+          onPressed: () {
+            changeSizeFont(true);
+          },
+        ),   
       ],
     );
   }

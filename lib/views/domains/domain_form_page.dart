@@ -73,7 +73,7 @@ class _DomainFormPageState extends State<DomainFormPage> {
     final isNew = widget.domain == null;
     return Scaffold(
       appBar: AppBar(
-        title: TitleForm(text: l10n.nb_domain(1), isNew: isNew),
+        title: TitleForm(text: l10n.nb_domains(1), isNew: isNew),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),

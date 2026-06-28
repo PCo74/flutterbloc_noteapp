@@ -98,17 +98,35 @@ abstract class AppLocalizations {
     Locale('fr'),
   ];
 
-  /// The save button label
+  /// No description provided for @rem_GENERAL.
+  ///
+  /// In en, this message translates to:
+  /// **'❌'**
+  String get rem_GENERAL;
+
+  /// No description provided for @app_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Memo App'**
+  String get app_title;
+
+  /// No description provided for @save.
   ///
   /// In en, this message translates to:
   /// **'Save'**
   String get save;
 
-  /// The search button label
+  /// No description provided for @search.
   ///
   /// In en, this message translates to:
   /// **'Search...'**
   String get search;
+
+  /// No description provided for @error.
+  ///
+  /// In en, this message translates to:
+  /// **'Error!'**
+  String get error;
 
   /// No description provided for @warning.
   ///
@@ -125,7 +143,7 @@ abstract class AppLocalizations {
   /// No description provided for @ok.
   ///
   /// In en, this message translates to:
-  /// **'OK'**
+  /// **'Ok'**
   String get ok;
 
   /// No description provided for @cancel.
@@ -134,61 +152,67 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get cancel;
 
-  /// Validation message for required fields
+  /// No description provided for @required_value.
   ///
   /// In en, this message translates to:
   /// **'This field is required'**
   String get required_value;
 
-  /// Validation message to enter a title
+  /// No description provided for @rem_SEARCH_BAR.
   ///
   /// In en, this message translates to:
-  /// **'Please enter a title'**
-  String get enter_title;
+  /// **'❌'**
+  String get rem_SEARCH_BAR;
 
-  /// Validation message to enter an author
+  /// No description provided for @clear_search.
   ///
   /// In en, this message translates to:
-  /// **'Please enter an author'**
-  String get enter_author;
+  /// **'Clear search'**
+  String get clear_search;
 
-  /// No description provided for @model_domain.
+  /// No description provided for @filter_by_field.
   ///
   /// In en, this message translates to:
-  /// **'=========='**
-  String get model_domain;
+  /// **'Filter by field'**
+  String get filter_by_field;
 
-  /// The domain label
+  /// No description provided for @filter_by_domain.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{Domain} other{Domains}}'**
-  String nb_domain(int count);
+  /// **'Filter by domain'**
+  String get filter_by_domain;
 
-  /// Label for creating a new domain
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @rem_MODEL_DOMAIN.
+  ///
+  /// In en, this message translates to:
+  /// **'❌'**
+  String get rem_MODEL_DOMAIN;
+
+  /// No description provided for @new_domain.
   ///
   /// In en, this message translates to:
   /// **'New Domain'**
   String get new_domain;
 
-  /// Label for editing a domain
+  /// No description provided for @edit_domain.
   ///
   /// In en, this message translates to:
   /// **'Edit Domain'**
   String get edit_domain;
 
-  /// The name label
+  /// No description provided for @name.
   ///
   /// In en, this message translates to:
   /// **'Name'**
   String get name;
 
-  /// Validation message to enter a name
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter a name'**
-  String get enter_name;
-
-  /// The icon label
+  /// No description provided for @icon.
   ///
   /// In en, this message translates to:
   /// **'Icon'**
@@ -197,10 +221,10 @@ abstract class AppLocalizations {
   /// No description provided for @pick_icon.
   ///
   /// In en, this message translates to:
-  /// **'Pick Icon'**
+  /// **'Pick icon'**
   String get pick_icon;
 
-  /// The color label
+  /// No description provided for @color.
   ///
   /// In en, this message translates to:
   /// **'Color'**
@@ -209,74 +233,158 @@ abstract class AppLocalizations {
   /// No description provided for @pick_color.
   ///
   /// In en, this message translates to:
-  /// **'Pick Color'**
+  /// **'Pick color'**
   String get pick_color;
 
-  /// No description provided for @model_memo.
+  /// No description provided for @nb_domains.
   ///
   /// In en, this message translates to:
-  /// **'model memo'**
-  String get model_memo;
+  /// **'{count, plural, one{Domain} other{Domains}}'**
+  String nb_domains(int count);
 
-  /// The memo label
+  /// No description provided for @rem_MODEL_MEMO.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{Memo} other{Memos}}'**
-  String nb_memo(int count);
+  /// **'❌'**
+  String get rem_MODEL_MEMO;
 
-  /// Label for creating a new memo
+  /// No description provided for @new_memo.
   ///
   /// In en, this message translates to:
   /// **'New Memo'**
   String get new_memo;
 
-  /// Label for editing a memo
+  /// No description provided for @edit_memo.
   ///
   /// In en, this message translates to:
   /// **'Edit Memo'**
   String get edit_memo;
 
-  /// The title label
+  /// No description provided for @title.
   ///
   /// In en, this message translates to:
   /// **'Title'**
   String get title;
 
-  /// The author label
+  /// No description provided for @author.
   ///
   /// In en, this message translates to:
   /// **'Author'**
   String get author;
 
-  /// The release label
+  /// No description provided for @release.
   ///
   /// In en, this message translates to:
   /// **'Release'**
   String get release;
 
-  /// The content label
+  /// No description provided for @content.
   ///
   /// In en, this message translates to:
   /// **'Content'**
   String get content;
 
-  /// The link label
+  /// No description provided for @link.
   ///
   /// In en, this message translates to:
   /// **'Link'**
   String get link;
 
-  /// The rating label
+  /// No description provided for @rating.
   ///
   /// In en, this message translates to:
   /// **'Rating'**
   String get rating;
 
-  /// The settings label
+  /// No description provided for @nb_memos.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Memo} other{Memos}}'**
+  String nb_memos(int count);
+
+  /// No description provided for @rem_SETTINGS_PAGE.
+  ///
+  /// In en, this message translates to:
+  /// **'❌'**
+  String get rem_SETTINGS_PAGE;
+
+  /// No description provided for @settings.
   ///
   /// In en, this message translates to:
   /// **'Settings'**
   String get settings;
+
+  /// No description provided for @nb_data_inserted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, zero{No data inserted} one{1 data inserted} other{{count} data inserted}}'**
+  String nb_data_inserted(int count);
+
+  /// No description provided for @rem_DATA_MANAGER.
+  ///
+  /// In en, this message translates to:
+  /// **'❌'**
+  String get rem_DATA_MANAGER;
+
+  /// No description provided for @import_domains.
+  ///
+  /// In en, this message translates to:
+  /// **'Import domains'**
+  String get import_domains;
+
+  /// No description provided for @import_memos.
+  ///
+  /// In en, this message translates to:
+  /// **'Import memos'**
+  String get import_memos;
+
+  /// No description provided for @export_domains.
+  ///
+  /// In en, this message translates to:
+  /// **'Export domains'**
+  String get export_domains;
+
+  /// No description provided for @export_memos.
+  ///
+  /// In en, this message translates to:
+  /// **'Export memos'**
+  String get export_memos;
+
+  /// No description provided for @export_all_data.
+  ///
+  /// In en, this message translates to:
+  /// **'Export all data'**
+  String get export_all_data;
+
+  /// No description provided for @import_all_data.
+  ///
+  /// In en, this message translates to:
+  /// **'Import all data'**
+  String get import_all_data;
+
+  /// No description provided for @import_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Data imported successfully'**
+  String get import_success;
+
+  /// No description provided for @export_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Data exported successfully'**
+  String get export_success;
+
+  /// No description provided for @import_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Error importing data'**
+  String get import_error;
+
+  /// No description provided for @export_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Error exporting data'**
+  String get export_error;
 }
 
 class _AppLocalizationsDelegate

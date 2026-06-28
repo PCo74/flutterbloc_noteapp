@@ -5,7 +5,7 @@ import 'repository.dart';
 
 class MemoRepository extends Repository<Memo> {
   MemoRepository({required Database db})
-    : super(instance: db, tablename: 'memos', fromMap: Memo.fromMap);
+    : super(instance: db, tablename: 'memos', fromMap: Memo.fromMap, fieldUnique: Memo.fieldUnique);
 
   /*Future<bool> import(List<Memo> memos) async {
     final batch = instance.batch();

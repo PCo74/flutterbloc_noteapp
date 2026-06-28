@@ -9,10 +9,19 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get rem_GENERAL => '❌';
+
+  @override
+  String get app_title => 'Memo App';
+
+  @override
   String get save => 'Save';
 
   @override
   String get search => 'Search...';
+
+  @override
+  String get error => 'Error!';
 
   @override
   String get warning => 'Warning';
@@ -21,7 +30,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirm_delete => 'Are you sure you want to delete this item?';
 
   @override
-  String get ok => 'OK';
+  String get ok => 'Ok';
 
   @override
   String get cancel => 'Cancel';
@@ -30,24 +39,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get required_value => 'This field is required';
 
   @override
-  String get enter_title => 'Please enter a title';
+  String get rem_SEARCH_BAR => '❌';
 
   @override
-  String get enter_author => 'Please enter an author';
+  String get clear_search => 'Clear search';
 
   @override
-  String get model_domain => '==========';
+  String get filter_by_field => 'Filter by field';
 
   @override
-  String nb_domain(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Domains',
-      one: 'Domain',
-    );
-    return '$_temp0';
-  }
+  String get filter_by_domain => 'Filter by domain';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get rem_MODEL_DOMAIN => '❌';
 
   @override
   String get new_domain => 'New Domain';
@@ -59,33 +66,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get name => 'Name';
 
   @override
-  String get enter_name => 'Please enter a name';
-
-  @override
   String get icon => 'Icon';
 
   @override
-  String get pick_icon => 'Pick Icon';
+  String get pick_icon => 'Pick icon';
 
   @override
   String get color => 'Color';
 
   @override
-  String get pick_color => 'Pick Color';
+  String get pick_color => 'Pick color';
 
   @override
-  String get model_memo => 'model memo';
-
-  @override
-  String nb_memo(int count) {
+  String nb_domains(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Memos',
-      one: 'Memo',
+      other: 'Domains',
+      one: 'Domain',
     );
     return '$_temp0';
   }
+
+  @override
+  String get rem_MODEL_MEMO => '❌';
 
   @override
   String get new_memo => 'New Memo';
@@ -112,5 +116,64 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rating => 'Rating';
 
   @override
+  String nb_memos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Memos',
+      one: 'Memo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rem_SETTINGS_PAGE => '❌';
+
+  @override
   String get settings => 'Settings';
+
+  @override
+  String nb_data_inserted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count data inserted',
+      one: '1 data inserted',
+      zero: 'No data inserted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rem_DATA_MANAGER => '❌';
+
+  @override
+  String get import_domains => 'Import domains';
+
+  @override
+  String get import_memos => 'Import memos';
+
+  @override
+  String get export_domains => 'Export domains';
+
+  @override
+  String get export_memos => 'Export memos';
+
+  @override
+  String get export_all_data => 'Export all data';
+
+  @override
+  String get import_all_data => 'Import all data';
+
+  @override
+  String get import_success => 'Data imported successfully';
+
+  @override
+  String get export_success => 'Data exported successfully';
+
+  @override
+  String get import_error => 'Error importing data';
+
+  @override
+  String get export_error => 'Error exporting data';
 }

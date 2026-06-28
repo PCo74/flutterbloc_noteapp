@@ -1,0 +1,108 @@
+{
+  "@@locale": "fr",
+  "save": "Sauvegarder",
+  "@save": {
+    "description": "The save button label"
+  },
+  "search": "Rechercher...",
+  "@search": {
+    "description": "The search button label"
+  },
+  "warning": "Avertissement",
+  "confirm_delete": "Êtes-vous sûr de vouloir supprimer cet élément ?",
+  "ok": "OK",
+  "cancel": "Annuler",
+  "required_value": "Ce champ est requis",
+  "@required_value": {
+    "description": "Validation message for required fields"
+  },
+  "SEARCH_BAR": "❌",
+  "clear_search": "Effacer la recherche",
+  "filter_by_domain": "Filtrer par domaine",
+  "filter_by_field": "Filtrer par champ",
+  "all": "Tous",
+
+  "enter_title": "Veuillez entrer un titre",
+  "@enter_title": {
+    "description": "Validation message to enter a title"
+  },
+  "enter_author": "Veuillez entrer un auteur",
+  "@enter_author": {
+    "description": "Validation message to enter an author"
+  },
+  "model_domain": "==========",
+  "@model_domain": {},
+  "nb_domain": "{count, plural, one{Domaine} other{Domaines}}",
+  "@nb_domain": {
+    "description": "The domain label",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "new_domain": "Créer un domaine",
+  "@new_domain": {
+    "description": "Label for creating a new domain"
+  },
+  "edit_domain": "Modifier un domaine",
+  "@edit_domain": {
+    "description": "Label for editing a domain"
+  },
+  "name": "Nom",
+  "@name": {
+    "description": "The name label"
+  },
+  "enter_name": "Veuillez entrer un nom",
+  "@enter_name": {
+    "description": "Validation message to enter a name"
+  },
+  "icon": "Icône",
+  "@icon": {
+    "description": "The icon label"
+  },
+  "pick_icon": "Choisissez une icône",
+  "@pick_icon": {
+    "description": "Validation message to enter an icon"
+  },
+  "color": "Couleur",
+  "@color": {
+    "description": "The color label"
+  },
+  "pick_color": "Choisissez une couleur",
+  "@pick_color": {
+    "description": "Validation message to enter a color"
+  },
+  "model_memo": "model memo",
+  "@model_memo": {},
+  "nb_memo": "{count, plural, one{Mémo} other{Mémos}}",
+  "@nb_memo": {
+    "description": "The memo label",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "new_memo": "Nouveau Mémo",
+  "edit_memo": "Édition Mémo",
+  "title": "Titre",
+  "author": "Auteur",
+  "release": "Version",
+  "content": "Contenu",
+  "link": "Lien",
+  "rating": "Note",
+  "settings": "Paramètres",
+  "nb_data_inserted": "{count, plural,zero{Aucune donnée insérée} one{1 donnée insérée} other{{count} données insérées}}",
+  "@nb_data_inserted": {
+    "description": "Message for inserted data count",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  }
+}

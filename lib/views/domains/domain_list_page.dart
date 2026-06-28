@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutterbloc_noteapp/blocs/memo_bloc.dart';
+import 'package:flutterbloc_noteapp/build_context_ext.dart';
 import 'package:flutterbloc_noteapp/views/domains/domain_form_page.dart';
 import 'package:flutterbloc_noteapp/views/domains/domain_tile.dart';
 import 'package:flutterbloc_noteapp/blocs/domain_bloc.dart';
@@ -17,7 +18,7 @@ class DomainListPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBarZoom(changeSizeFont: changeSizeFont, title: 'Mes Mémos'),
+      appBar: AppBarZoom(changeSizeFont: changeSizeFont, title: context.l10n.nb_domains(9)),
       body: BlocBuilder<DomainBloc, DomainState>(
         builder: (context, state) {
           if (state is DomainLoading) {

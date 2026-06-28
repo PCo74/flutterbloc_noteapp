@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutterbloc_noteapp/blocs/memo_bloc.dart';
-import 'package:flutterbloc_noteapp/constants.dart';
-import 'package:flutterbloc_noteapp/l10n/app_localizations.dart';
+import 'package:flutterbloc_noteapp/build_context_ext.dart';
 import 'package:flutterbloc_noteapp/models/domain.dart';
+
+enum DomainFilter {
+  all(-2),
+  withoutDomain(-1);
+
+  final int value;
+  const DomainFilter([this.value = -2]);
+}
 
 class SearchAppBar extends StatefulWidget implements PreferredSizeWidget {
   const SearchAppBar({
@@ -46,27 +53,22 @@ class _SearchAppBarState extends State<SearchAppBar> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    //final l10n = AppLocalizations.of(context)!;
     final fieldItems = {
-      'title': l10n.title,
-      'author': l10n.author,
-      'release': l10n.release,
-      'content': l10n.content,
-      'link': l10n.link,
-      'rating': l10n.rating,
+      'title': context.l10n.title,
+      'author': context.l10n.author,
+      'release': context.l10n.release,
+      'content': context.l10n.content,
+      'link': context.l10n.link,
+      'rating': context.l10n.rating,
     };
     final bloc = context.read<MemoBloc>();
     return AppBar(
-      //title: const Text("Culture Mémos"),
-      backgroundColor: Constants.defaultBackgroundColor,
-      actions: /*,
-      child: Container(
-        color: Theme.of(context).primaryColorLight,
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        child: Row(
-          children: */ [
+      backgroundColor: ThemeData.light().primaryColor,
+      actions: [
         Expanded(
           child: TextField(
+            style: TextStyle(color: Colors.white),
             enableInteractiveSelection: false,
             textAlignVertical: TextAlignVertical.center,
             controller: _searchTextController,
@@ -77,19 +79,15 @@ class _SearchAppBarState extends State<SearchAppBar> {
               bloc.add(MemoSearchChanged(params));
             },
             decoration: InputDecoration(
-              hintText: l10n.search,
+              hintText: context.l10n.search,
               prefixIcon: Icon(Icons.search, color: Colors.white),
               border: InputBorder.none,
               hintStyle: TextStyle(color: Colors.white),
-              /*suffixIcon: IconButton(
-                onPressed: _searchTextController.clear,
-                icon: Icon(Icons.clear),
-              ),*/
             ),
           ),
         ),
         IconButton(
-          tooltip: 'Clear search',
+          tooltip: context.l10n.clear_search,
           onPressed: () {
             setState(() {
               _searchTextController.clear();
@@ -105,30 +103,34 @@ class _SearchAppBarState extends State<SearchAppBar> {
           ),
         ),
 
-        DropdownButton<String>(
-          padding: EdgeInsets.symmetric(horizontal: 5),
-          value: _searchFieldController.text,
-          //dropdownColor: Colors.blue[100],
-          onChanged: (fieldValue) {
-            setState(() {
-              _searchFieldController.text = fieldValue!;
-              final params = (bloc.state as MemoListLoadSuccess).searchParams
-                  .copyWith(field: fieldValue);
-              bloc.add(MemoSearchChanged(params));
-            });
-          },
-          items: fieldItems.entries.map((entry) {
-            return DropdownMenuItem<String>(
-              value: entry.key,
-              child: Text(entry.value),
-            );
-          }).toList(),
+        Tooltip(
+          message: context.l10n.filter_by_field,
+          child: DropdownButton<String>(
+            padding: EdgeInsets.symmetric(horizontal: 5),
+            style: TextStyle(color: Colors.white),
+            dropdownColor: ThemeData.light().primaryColor,
+            value: _searchFieldController.text,
+            onChanged: (fieldValue) {
+              setState(() {
+                _searchFieldController.text = fieldValue!;
+                final params = (bloc.state as MemoListLoadSuccess).searchParams
+                    .copyWith(field: fieldValue);
+                bloc.add(MemoSearchChanged(params));
+              });
+            },
+            items: fieldItems.entries.map((entry) {
+              return DropdownMenuItem<String>(
+                value: entry.key,
+                child: Text(entry.value),
+              );
+            }).toList(),
+          ),
         ),
         Tooltip(
-          message: 'Filter by domain',
+          message: context.l10n.filter_by_domain,
           child: DropdownButton<int>(
-            
-
+            style: TextStyle(color: Colors.white),
+            dropdownColor: ThemeData.light().primaryColor,
             //REF https://stackoverflow.com/questions/74129148/how-to-have-a-extra-dropdown-menu-item-in-the-dropdown-button-flutter
             items: [
               ...widget.domains.map((domain) {
@@ -138,17 +140,23 @@ class _SearchAppBarState extends State<SearchAppBar> {
                   child: Text(domain.name),
                 );
               }),
-              DropdownMenuItem(value: -1, child: Text('*')),
+              DropdownMenuItem(
+                value: DomainFilter.withoutDomain.value,
+                child: Text('?'),
+              ),
+              DropdownMenuItem(
+                value: DomainFilter.all.value,
+                child: Text(context.l10n.all),
+              ),
             ],
             value:
                 int.tryParse(_searchDomainIdController.text) ??
                 widget.domains.first.id,
             onChanged: (int? selectedDomainId) {
               setState(() {
-                _searchDomainIdController.text =
-                    selectedDomainId?.toString() ?? '-1';
+                _searchDomainIdController.text = selectedDomainId.toString();
                 final params = (bloc.state as MemoListLoadSuccess).searchParams
-                    .copyWith(domainId: selectedDomainId ?? -1);
+                    .copyWith(domainId: selectedDomainId);
                 bloc.add(MemoSearchChanged(params));
               });
             },

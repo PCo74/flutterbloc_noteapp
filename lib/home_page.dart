@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutterbloc_noteapp/build_context_ext.dart';
-import 'package:flutterbloc_noteapp/constants.dart';
 import 'package:flutterbloc_noteapp/views/domains/domain_list_page.dart';
 import 'package:flutterbloc_noteapp/views/manage_data_page.dart';
 import 'package:flutterbloc_noteapp/views/memos/memo_list_page.dart';
@@ -29,6 +28,7 @@ class _HomePageState extends State<HomePage> {
       onResetDoneDomain: () {
         setState(() => _currentIndex = 1);
       },
+      changeSizeFont: widget.changeSizeFont,
     ),
     Container(),
   ];
@@ -39,7 +39,7 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       body: IndexedStack(index: _currentIndex, children: _pages),
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Constants.defaultBackgroundColor,
+        backgroundColor: ThemeData.light().primaryColorLight,
         type: BottomNavigationBarType.fixed,
         currentIndex: _currentIndex,
         onTap: (index) {
@@ -55,11 +55,11 @@ class _HomePageState extends State<HomePage> {
   List<BottomNavigationBarItem> get navItems => [
         BottomNavigationBarItem(
           icon: Icon(Icons.memory),
-          label: context.l10n.nb_memo(2),
+          label: context.l10n.nb_memos(2),
         ),
         BottomNavigationBarItem(
           icon: Icon(Icons.domain),
-          label: context.l10n.nb_domain(2),
+          label: context.l10n.nb_domains(2),
         ),
         BottomNavigationBarItem(
           icon: Icon(Icons.settings),

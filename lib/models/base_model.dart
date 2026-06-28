@@ -7,8 +7,13 @@ abstract class BaseModel extends Equatable {
 
   Map<String, dynamic> toMap();
 
+  BaseModel copyWith({int? id});
+
   @override
   List<Object?> get props => [id];
+
+  /// Returns the CSV value for the model.
+  String csvValue();
 
   /// Returns the CSV headers for the model.
   ///static String get csvHeaders => '';

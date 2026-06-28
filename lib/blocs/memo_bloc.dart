@@ -1,11 +1,11 @@
 import 'dart:async';
-
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutterbloc_noteapp/data/database_repository.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:diacritic/diacritic.dart';
+
+import '../data/database_repository.dart';
 import '../data/repository.dart';
 import '../models/memo.dart';
 
@@ -24,7 +24,7 @@ class SearchParams {
   const SearchParams({
     this.text = '',
     this.field = 'title',
-    this.domainId = -1,
+    this.domainId = -2,
   });
 
   SearchParams copyWith({String? text, String? field, int? domainId}) {
@@ -52,7 +52,6 @@ class MemoBloc extends Bloc<MemoEvent, MemoState> {
     'content': (Memo m) => m.content,
     'link': (Memo m) => m.link,
     'rating': (Memo m) => m.rating,
-    //'domainId': (Memo m) => m.domainId.toString(),
   };
 
   String _normalize(String input) {
@@ -63,6 +62,7 @@ class MemoBloc extends Bloc<MemoEvent, MemoState> {
     _dbSub = dbRepo.onDatabaseChanged.listen((_) {
       add(MemoListRequested());
     });
+    
     // Memo Events
 
     on<MemoListRequested>((event, emit) async {
@@ -80,11 +80,18 @@ class MemoBloc extends Bloc<MemoEvent, MemoState> {
     on<MemoSearchChanged>((event, emit) async {
       _searchParams = event.searchParams;
 
-      final memosByDomain = _searchParams.domainId > -1
+      /*final memosByDomain = _searchParams.domainId != -1
           ? _allMemos
                 .where((memo) => memo.domainId == _searchParams.domainId)
                 .toList()
-          : _allMemos;
+          : _allMemos;*/
+      final memosByDomain = _searchParams.domainId == -2
+          ? _allMemos
+          : _searchParams.domainId == -1
+          ? _allMemos.where((memo) => memo.domainId == null).toList()
+          : _allMemos
+                .where((memo) => memo.domainId == _searchParams.domainId)
+                .toList();
 
       final filtered = memosByDomain.where((memo) {
         return _normalize(

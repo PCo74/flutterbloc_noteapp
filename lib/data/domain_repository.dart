@@ -4,7 +4,7 @@ import '../models/domain.dart';
 
 class DomainRepository extends Repository<Domain> {
   DomainRepository({required Database db})
-    : super(instance: db, tablename: 'domains', fromMap: Domain.fromMap);
+    : super(instance: db, tablename: 'domains', fromMap: Domain.fromMap, fieldUnique: Domain.fieldUnique);
 
   /*Future<bool> import(List<Domain> domains) async {
     final batch = instance.batch();

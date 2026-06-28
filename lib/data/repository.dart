@@ -6,11 +6,13 @@ class Repository<T extends BaseModel> {
   Database instance;
   final String tablename;
   final T Function(Map<String, dynamic>) fromMap;
+  final String fieldUnique;
 
   Repository({
     required this.instance,
     required this.tablename,
     required this.fromMap,
+    required this.fieldUnique,
   });
 
   Future<int> add(T item) async {
@@ -69,7 +71,7 @@ class Repository<T extends BaseModel> {
     return items.map(fromMap).toList();
   }
 
-  Future<int> import(List<T> items, String fieldName) async {
+  Future<int> importV1(List<T> items, String fieldName) async {
     final batch = instance.batch();
     for (var item in items) {
       T? result = await getItem(fieldName, item.toMap()[fieldName]);
@@ -85,4 +87,32 @@ class Repository<T extends BaseModel> {
     return list.length;
   }
 
+  Future<(int, Map<int, int>)> import(List<T> items) async {
+    final List<int> newImportIds = [];
+    final Map<int, int> changeIdsTo = {};
+    final batch = instance.batch();
+    for (var item in items) {
+      T? result = await getItem(fieldUnique, item.toMap()[fieldUnique]);
+      if (result != null) {
+        if (result.id != item.id) {
+          changeIdsTo[item.id!] = result.id!;
+        }
+        continue;
+      }
+      newImportIds.add(item.id!);
+      Map<String, dynamic> newItem = item.toMap();
+      newItem['id'] = null; // to avoid conflict with existing id
+      batch.insert(tablename, newItem);
+    }
+    try {
+      List<Object?> list = await batch.commit();
+      int newIndexId = 0;
+      for (int newId in newImportIds) {
+        changeIdsTo[newId] = list[newIndexId++] as int;
+      }
+      return (list.length, changeIdsTo);
+    } on Exception catch (e) {
+      throw Exception("Error during import: ${e.toString()}");
+    }
+  }
 }

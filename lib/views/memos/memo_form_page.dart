@@ -84,7 +84,7 @@ class _MemoFormPageState extends State<MemoFormPage> {
     final isNew = widget.memo == null;
     return Scaffold(
       appBar: AppBar(
-        title: TitleForm(text: context.l10n.nb_memo(1), isNew: isNew),
+        title: TitleForm(text: context.l10n.nb_memos(1), isNew: isNew),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -185,7 +185,7 @@ class _MemoFormPageState extends State<MemoFormPage> {
                 onChanged: (value) {
                   _domainIdController.text = value?.toString() ?? '';
                 },
-                decoration: InputDecoration(labelText: context.l10n.nb_domain(1)),
+                decoration: InputDecoration(labelText: context.l10n.nb_domains(1)),
               ),
 
               const SizedBox(height: 40),

@@ -43,6 +43,7 @@ class Memo extends BaseModel {
     "domain_id": domainId,
   };
 
+  @override
   Memo copyWith({
     int? id,
     String? title,
@@ -77,5 +78,16 @@ class Memo extends BaseModel {
     domainId,
   ];
 
+  @override
+  String csvValue() {
+    /// To encode a field containing comma (,) or double-quote (") characters,
+    /// enclose the field in double-quotes !
+    String esc(dynamic value) => value.toString().replaceAll("\"", "\"\"");
+    return '$id,"${esc(title)}","${esc(author)}",$release,"${esc(content)}","${esc(link)}",$rating,${domainId ?? ""}';
+  }
+
+  static String get fieldUnique => 'title';
+
   static String get csvHeaders => 'id,title,author,release,content,link,rating,domain_id';
+
 }
